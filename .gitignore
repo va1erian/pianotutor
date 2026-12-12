@@ -33,3 +33,7 @@ google-services.json
 
 # Android Profiling
 *.hprof
+
+# Claude Code / agent helpers
+.claude/
+.gradle-agent.lock/

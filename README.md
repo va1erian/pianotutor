@@ -1,0 +1,58 @@
+# Piano Tutor
+
+A native Android piano learning app (Kotlin, Jetpack Compose Material3), inspired by Skoove, for 8-12 inch Android tablets (for example Lenovo Legion Tab Gen 5 and OnePlus Pad 2). It is landscape-locked and not designed for phones. It teaches hand placement, note recognition and playback.
+
+## Features
+- Optional views, each toggled in Settings: piano roll (falling notes), hand placement (coloured keys and finger numbers 1-5), score (staff), status panel.
+- Input from a USB MIDI keyboard (`android.media.midi`, hot-plug supported) or the on-screen multi-touch keyboard.
+- Built-in low-latency polyphonic piano-like synth and metronome click.
+- Melody lessons and chord lessons. Each runs Listen, then Free play (waits for the right note, with hints), then a tempo ladder at 50, 70, 85 and 100 percent with count-in and metronome. Chord matching is set based: all chord notes held, in any order.
+- Note-reading drill, keyboard orientation mini-lesson, stars, daily streak.
+- Note names are selectable in Settings: letters (C D E) or French solfege (Do Re Mi). The choice applies everywhere, including lesson text and coaching messages.
+
+## Build and run
+Requirements: JDK 17+ and the Android SDK (set `sdk.dir` in `local.properties`).
+
+    ./gradlew :app:testDebugUnitTest :app:assembleDebug
+
+The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it with `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+
+## Connecting a USB MIDI keyboard
+1. Use a class-compliant USB MIDI keyboard and a USB-C OTG adapter or cable.
+2. Plug it into the tablet, then open the app. The status panel and Settings show the connected device.
+3. Play. Note on and off are read. Sustain pedal is ignored. Unplugging and replugging is detected. Without a keyboard, use the on-screen keys.
+
+## Curriculum
+- Melody stages: three notes, five-finger position, left hand, folk songs, new hand positions, thumb crossing, black keys, both hands, longer pieces, rhythm variety.
+- Chord stages: C major triad, C/F/G, minor triads, I-IV-V progressions, inversions, chords with black keys, seventh chords, progressions with left-hand bass.
+- Lessons unlock in sequence; progress and stars are stored locally.
+
+## Project structure
+App package `com.pianotutor` in `app/src/main/java`:
+- `music/` pure model (notes, lessons, `Notes` naming)
+- `content/` curriculum and orientation steps
+- `engine/` practice sessions, scoring, note drill, audio synth, MIDI input
+- `data/` progress and settings stores (SharedPreferences)
+- `ui/components/` keyboard, piano roll, score, status, theme
+- `ui/screens/` home, lesson, drill, orientation, settings
+- unit tests in `app/src/test/java`
+
+See `PLAN.md` for the design plan.
+
+## Continuous integration and releases
+
+- `.github/workflows/ci.yml` runs the unit tests and a debug build on every push to `main` and on pull requests.
+- `.github/workflows/release.yml` builds a release APK and attaches it to the GitHub release when you push a tag such as `v1.0.0`:
+
+  ```
+  git tag v1.0.0
+  git push origin v1.0.0
+  ```
+
+  It can also be started manually from the Actions tab (workflow dispatch) with a tag name.
+  The release is created automatically if it does not exist yet; the APK is named `pianotutor-<version>.apk`.
+  The version name comes from the tag and the version code from the workflow run number.
+- **Signing:** with no secrets configured the APK is signed with the debug key (installable, but not for the Play Store).
+  To sign with your own key, add these repository secrets: `ANDROID_KEYSTORE_BASE64` (`base64 -w0 release.jks`),
+  `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
+- **Timing strictness** (Settings) now changes the on-time window used in the tempo phase: Easy ±0.5 beat, Normal ±0.35, Strict ±0.2.
