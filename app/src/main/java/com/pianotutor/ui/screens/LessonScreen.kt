@@ -299,6 +299,7 @@ private fun LessonHeader(
         PillToggle("Score", prefs.showScore, { onPrefs { it.copy(showScore = !it.showScore) } })
         PillToggle("Info", prefs.showStatus, { onPrefs { it.copy(showStatus = !it.showStatus) } })
         PillToggle("Metronome", prefs.metronome, { onPrefs { it.copy(metronome = !it.metronome) } })
+        MuteToggle(prefs.muted, { onPrefs { it.copy(muted = !it.muted) } })
     }
 }
 

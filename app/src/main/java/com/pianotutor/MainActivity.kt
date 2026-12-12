@@ -11,6 +11,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
+import com.pianotutor.data.ImportedSongStore
 import com.pianotutor.data.ProgressStore
 import com.pianotutor.data.SettingsStore
 import com.pianotutor.engine.AudioEngine
@@ -27,6 +28,7 @@ class ServicesHolder(app: Application) : AndroidViewModel(app) {
         // The settings store sets Notes.naming as soon as it is created.
         progress = ProgressStore(app),
         settings = SettingsStore(app),
+        imported = ImportedSongStore(java.io.File(app.filesDir, "imported_songs.txt")),
     )
 
     override fun onCleared() {

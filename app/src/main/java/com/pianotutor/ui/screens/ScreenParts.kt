@@ -36,6 +36,12 @@ internal val MinTarget = 48.dp
 
 internal val StarGold = Color(0xFFFFB300)
 
+/** Master sound switch: lit when the app makes sound, dim when muted (so a real keyboard can be heard alone). */
+@Composable
+fun MuteToggle(muted: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+    PillToggle(if (muted) "\uD83D\uDD07 Muted" else "\uD83D\uDD0A Sound", !muted, onToggle, modifier)
+}
+
 /** Rounded on/off button with a >= 48dp touch target. */
 @Composable
 fun PillToggle(label: String, checked: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {

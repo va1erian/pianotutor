@@ -147,6 +147,7 @@ fun DrillScreen(services: AppServices, onBack: () -> Unit) {
             ScreenTopBar("Note reading", onBack) {
                 PillToggle("Press the key", !byName, { byName = false })
                 PillToggle("Name the note", byName, { byName = true })
+                MuteToggle(prefs.muted, { services.settings.update { it.copy(muted = !it.muted) } })
             }
             Row(
                 Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),

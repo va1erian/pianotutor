@@ -92,6 +92,7 @@ fun SettingsScreen(services: AppServices, onBack: () -> Unit) {
             ) {
                 SectionLabel("Sound and timing")
                 SwitchRow("Metronome and count-in", prefs.metronome) { v -> change { it.copy(metronome = v) } }
+                SwitchRow("Mute all app sound (hear only your own keyboard)", prefs.muted) { v -> change { it.copy(muted = v) } }
                 SwitchRow("Play a sound for the keys I press", prefs.echoPlayedNotes) { v -> change { it.copy(echoPlayedNotes = v) } }
                 Text("Turn the sound off if you play a real piano or keyboard with its own speakers.", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Text("Timing strictness", style = MaterialTheme.typography.titleSmall, modifier = Modifier.padding(top = 4.dp))

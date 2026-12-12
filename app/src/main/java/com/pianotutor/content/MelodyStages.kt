@@ -287,5 +287,38 @@ internal object MelodyStages {
                 left("C2/5 D2/4 E2/3 F2/2 G2/1 A2/3 B2/2 C3/1 D3/4 E3/3 F3/2 G3/1 A3/3 B3/2 C4/1:2 " +
                     "B3/2 A3/3 G3/1 F3/2 E3/3 D3/4 C3/1 B2/2 A2/3 G2/1 F2/2 E2/3 D2/4 C2/5:3")),
         ),
+        // 11 ------------------------------------------------------------------------------------
+        // Public-domain folk and classical tunes only (no modern game arrangements, just the old tunes themselves).
+        stage(11, "Game Music Roots", "Old public-domain tunes that classic video games are built on.",
+            lesson("m-11-01", "Korobeiniki (Russian Folk Song)",
+                "Play the old Russian folk song that inspired a famous puzzle game, as a plain traditional melody.",
+                listOf("Your five fingers cover {A4} to {E5}: the hand never has to move.", "Notice the long note on {B4} in bar 5, then the quick rise to {E5}.", COUNT),
+                "Right thumb (1) on {A4}, finger 5 on {E5}", 60,
+                right("E5:2 B4 C5 | D5:2 C5 B4 | A4:2 A4 C5 | E5:2 D5 C5 | B4:3 C5 | D5:2 E5:2 | C5:2 A4:2 | A4:4", "A4"),
+                key = "{A} minor"),
+            lesson("m-11-02", "Rondo alla Turca (Opening)",
+                "Play the lively opening of Mozart's Turkish Rondo, with its quick turning figure.",
+                listOf("Each turn is four short notes: {B4} {A4} {G#4} {A4}, then a long note.", "Thumb on the black key {G#4} and finger 5 on {D5}; reach to {E5} with finger 5.", "Count two beats per bar, with the short notes on the half beats: 1 and 2 and."),
+                "Right thumb (1) on {G#4}, finger 5 on {D5}", 66,
+                right("B4:0.5 A4:0.5 G#4/1:0.5 A4:0.5 | C5:2 | D5:0.5 C5:0.5 B4:0.5 C5:0.5 | E5/5:2 | " +
+                    "B4:0.5 A4:0.5 G#4/1:0.5 A4:0.5 | A4:2", "G4"),
+                key = "{A} minor", beatsPerBar = 2),
+            lesson("m-11-03", "Fur Elise (Main Theme)",
+                "Play the famous opening of Beethoven's Fur Elise, right hand only.",
+                listOf("The rocking {E5} {D#5} figure uses fingers 5 and 4.", "One beat here is an eighth note, so the quick notes are half a beat each.", "Your hand hops down to {C4} for the broken chords: the finger numbers are written for you."),
+                "Right hand over {A4} to {E5}; hop down to {C4} and back", 60,
+                right("r:2 E5/5:0.5 D#5/4:0.5 | E5/5:0.5 D#5/4:0.5 E5/5:0.5 B4/2:0.5 D5/4:0.5 C5/3:0.5 | " +
+                    "A4/2:1 r:0.5 C4/1:0.5 E4/2:0.5 A4/5:0.5 | B4/2:1 r:0.5 E4/1:0.5 G#4/2:0.5 B4/5:0.5 | " +
+                    "C5/1:1 r:1 E5/5:0.5 D#5/4:0.5 | E5/5:0.5 D#5/4:0.5 E5/5:0.5 B4/2:0.5 D5/4:0.5 C5/3:0.5 | " +
+                    "A4/2:1 r:0.5 C4/1:0.5 E4/2:0.5 A4/5:0.5 | B4/2:1 r:0.5 E4/1:0.5 C5/4:0.5 B4/3:0.5 | A4/1:3"),
+                key = "{A} minor", beatsPerBar = 3),
+            lesson("m-11-04", "In the Hall of the Mountain King (Theme)",
+                "Play Grieg's creeping theme: it starts quietly and slowly builds.",
+                listOf("Climb {A4} to {E5} with fingers 1 to 5, then step back to {C5} and finish on {E5}.", "Use finger 4 on the black key {D#5}: it gives the tune its spooky sound.", "Play short and light at first, like creeping on tiptoe."),
+                "Right thumb (1) on {A4}, finger 4 reaches the black key {D#5}", 76,
+                right("A4:1 B4:1 C5:1 D5:1 E5:1 C5:1 E5:2 | D#5/4:1 B4/2:1 D#5/4:2 | " +
+                    "A4:1 B4:1 C5:1 D5:1 E5:1 C5:1 E5:2 | D#5/4:1 B4/2:1 D#5/4:2 | A4:4", "A4"),
+                key = "{A} minor"),
+        ),
     )
 }

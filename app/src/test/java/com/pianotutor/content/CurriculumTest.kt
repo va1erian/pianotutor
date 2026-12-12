@@ -27,6 +27,16 @@ class CurriculumTest {
         assertEquals((1..Curriculum.chordStages.size).toList(), Curriculum.chordStages.map { it.number })
     }
 
+    @Test fun gameMusicRootsStage() {
+        val st = Curriculum.melodyStages.first { it.title == "Game Music Roots" }
+        assertEquals(11, st.number)
+        assertEquals(listOf("m-11-01", "m-11-02", "m-11-03", "m-11-04"), st.lessons.map { it.id })
+        for (l in st.lessons) {
+            assertTrue(l.id, l.melody!!.notes.size in 12..40)
+            assertTrue(l.id, l.melody!!.notes.all { it.hand == Hand.RIGHT })
+        }
+    }
+
     @Test fun idsUniqueAndStable() {
         assertEquals(lessons.size, lessons.map { it.id }.toSet().size)
         val re = Regex("^[mc]-\\d\\d-\\d\\d$")
@@ -95,7 +105,7 @@ class CurriculumTest {
                 }
                 // finger order matches pitch direction within a five-finger span
                 val span = kotlin.math.abs(a.midi - b.midi)
-                if (span in 1..4 && a.finger != null && b.finger != null && a.finger != b.finger && l.id !in setOf("m-10-01", "m-10-02", "m-10-03", "m-10-04", "m-06-04", "m-05-04")) {
+                if (span in 1..4 && a.finger != null && b.finger != null && a.finger != b.finger && l.id !in setOf("m-10-01", "m-10-02", "m-10-03", "m-10-04", "m-06-04", "m-05-04", "m-11-03")) {
                     val up = b.midi > a.midi
                     val rising = if (h == Hand.RIGHT) b.finger!! > a.finger!! else b.finger!! < a.finger!!
                     assertTrue("${l.id} finger direction ${a.midi}->${b.midi}", rising == up)

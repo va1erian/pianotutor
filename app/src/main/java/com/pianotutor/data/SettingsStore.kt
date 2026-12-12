@@ -42,6 +42,7 @@ class SettingsStore(context: Context) {
                 showStatus = sp.getBoolean(K_STATUS, d.showStatus),
                 showNoteNames = sp.getBoolean(K_NAMES, d.showNoteNames),
                 metronome = sp.getBoolean(K_METRONOME, d.metronome),
+                muted = sp.getBoolean(K_MUTED, d.muted),
                 echoPlayedNotes = sp.getBoolean(K_ECHO, d.echoPlayedNotes),
                 noteNaming = naming,
                 strictness = sp.getInt(K_STRICT, d.strictness),
@@ -57,6 +58,7 @@ class SettingsStore(context: Context) {
             .putBoolean(K_STATUS, p.showStatus)
             .putBoolean(K_NAMES, p.showNoteNames)
             .putBoolean(K_METRONOME, p.metronome)
+            .putBoolean(K_MUTED, p.muted)
             .putBoolean(K_ECHO, p.echoPlayedNotes)
             .putString(K_NAMING, p.noteNaming.name)
             .putInt(K_STRICT, p.strictness)
@@ -74,6 +76,7 @@ class SettingsStore(context: Context) {
         const val K_NAMES = "show_note_names"
         const val K_METRONOME = "metronome"
         const val K_ECHO = "echo_played_notes"
+        const val K_MUTED = "muted"
         const val K_NAMING = "note_naming"
         const val K_STRICT = "strictness"
     }

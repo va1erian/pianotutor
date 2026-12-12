@@ -17,7 +17,11 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.pianotutor.content.Curriculum
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.pianotutor.data.ImportedSongStore
 import com.pianotutor.data.ProgressStore
+import com.pianotutor.ui.screens.ImportScreen
 import com.pianotutor.data.SettingsStore
 import com.pianotutor.engine.AudioEngine
 import com.pianotutor.engine.MidiInputManager
@@ -34,6 +38,7 @@ class AppServices(
     val midi: MidiInputManager,
     val progress: ProgressStore,
     val settings: SettingsStore,
+    val imported: ImportedSongStore,
 )
 
 object Routes {
@@ -41,12 +46,15 @@ object Routes {
     const val DRILL = "drill"
     const val ORIENTATION = "orientation"
     const val SETTINGS = "settings"
+    const val MY_SONGS = "mysongs"
     const val LESSON_PATTERN = "lesson/{id}"
     fun lesson(id: String) = "lesson/${Uri.encode(id)}"
 }
 
 @Composable
 fun PianoTutorApp(services: AppServices) {
+    val appPrefs by services.settings.prefs.collectAsStateWithLifecycle()
+    LaunchedEffect(appPrefs.muted) { services.synth.muted = appPrefs.muted }
     AppTheme {
         Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
             Box(Modifier.fillMaxSize().safeDrawingPadding()) {
@@ -59,13 +67,14 @@ fun PianoTutorApp(services: AppServices) {
                             onDrill = { nav.safeNavigate(Routes.DRILL) },
                             onOrientation = { nav.safeNavigate(Routes.ORIENTATION) },
                             onSettings = { nav.safeNavigate(Routes.SETTINGS) },
+                            onMySongs = { nav.safeNavigate(Routes.MY_SONGS) },
                         )
                     }
                     composable(
                         Routes.LESSON_PATTERN,
                         arguments = listOf(navArgument("id") { type = NavType.StringType }),
                     ) { entry ->
-                        val lesson = entry.arguments?.getString("id")?.let { Curriculum.lessonById(it) }
+                        val lesson = entry.arguments?.getString("id")?.let { Curriculum.lessonById(it) ?: services.imported.lessonById(it) }
                         if (lesson == null) {
                             LaunchedEffect(Unit) { nav.popBackStack() }
                         } else {
@@ -79,6 +88,9 @@ fun PianoTutorApp(services: AppServices) {
                     }
                     composable(Routes.DRILL) { DrillScreen(services, onBack = { nav.safePop() }) }
                     composable(Routes.ORIENTATION) { OrientationScreen(services, onBack = { nav.safePop() }) }
+                    composable(Routes.MY_SONGS) {
+                        ImportScreen(services, onBack = { nav.safePop() }, onOpenLesson = { nav.safeNavigate(Routes.lesson(it)) })
+                    }
                     composable(Routes.SETTINGS) { SettingsScreen(services, onBack = { nav.safePop() }) }
                 }
             }

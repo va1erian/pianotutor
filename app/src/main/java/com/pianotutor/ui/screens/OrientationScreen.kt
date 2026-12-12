@@ -113,6 +113,7 @@ fun OrientationScreen(services: AppServices, onBack: () -> Unit) {
             ScreenTopBar("Keyboard tour", onBack) {
                 Text("Step ${safeIndex + 1} of ${steps.size}", style = MaterialTheme.typography.titleMedium)
                 PillToggle("Note names", showNames, { showNames = !showNames })
+                MuteToggle(prefs.muted, { services.settings.update { it.copy(muted = !it.muted) } })
             }
             LinearProgressIndicator(
                 progress = { (safeIndex + 1) / steps.size.toFloat() },

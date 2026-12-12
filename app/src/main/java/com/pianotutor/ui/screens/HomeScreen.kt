@@ -66,6 +66,7 @@ fun HomeScreen(
     onDrill: () -> Unit,
     onOrientation: () -> Unit,
     onSettings: () -> Unit,
+    onMySongs: () -> Unit,
 ) {
     val progress by services.progress.lessons.collectAsStateWithLifecycle()
     val stats by services.progress.stats.collectAsStateWithLifecycle()
@@ -83,6 +84,7 @@ fun HomeScreen(
                 Text("Piano Tutor", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold, modifier = Modifier.padding(bottom = 8.dp))
                 RailItem("Melodies", "Learn songs note by note", selected = mode == MODE_MELODY) { mode = MODE_MELODY }
                 RailItem("Chords", "Play chords together", selected = mode == MODE_CHORD) { mode = MODE_CHORD }
+                RailItem("My songs", "Import your own MIDI files", selected = false, onClick = onMySongs)
                 RailItem("Note drill", "Read notes on the staff", selected = false, onClick = onDrill)
                 RailItem("Keyboard tour", "Find your way around the keys", selected = false, onClick = onOrientation)
                 RailItem("Settings", "Views, note names, MIDI", selected = false, onClick = onSettings)

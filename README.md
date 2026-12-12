@@ -23,7 +23,7 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it wi
 3. Play. Note on and off are read. Sustain pedal is ignored. Unplugging and replugging is detected. Without a keyboard, use the on-screen keys.
 
 ## Curriculum
-- Melody stages: three notes, five-finger position, left hand, folk songs, new hand positions, thumb crossing, black keys, both hands, longer pieces, rhythm variety.
+- Melody stages: three notes, five-finger position, left hand, folk songs, new hand positions, thumb crossing, black keys, both hands, longer pieces, rhythm variety, and public-domain game-music roots (Korobeiniki, Rondo alla Turca, Fur Elise, Hall of the Mountain King).
 - Chord stages: C major triad, C/F/G, minor triads, I-IV-V progressions, inversions, chords with black keys, seventh chords, progressions with left-hand bass.
 - Lessons unlock in sequence; progress and stars are stored locally.
 
@@ -56,3 +56,13 @@ See `PLAN.md` for the design plan.
   To sign with your own key, add these repository secrets: `ANDROID_KEYSTORE_BASE64` (`base64 -w0 release.jks`),
   `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`.
 - **Timing strictness** (Settings) now changes the on-time window used in the tempo phase: Easy ±0.5 beat, Normal ±0.35, Strict ±0.2.
+
+## Sound mute and "My songs"
+
+- **Mute:** the "Sound / Muted" button (lesson, note drill and keyboard tour screens, and a switch in Settings) silences all app sound -
+  demo playback, metronome and the echo of your own keys - so you can hear only a real keyboard with its own speakers. The setting is remembered.
+- **My songs (MIDI import):** import a standard MIDI file (`.mid`) from the device and it becomes a lesson that works with
+  Listen / Free play / Tempo ladder, the piano roll and the score. Choose which tracks to use and "Melody only" (right hand, highest
+  note of each chord) or "Both hands" (split at middle C). Long files are trimmed to the first bars and the tempo is clamped.
+  Files stay on the device. Only import MIDI files you have the right to use; the app ships only public-domain music
+  (folk songs and classical works), not commercial game soundtracks.

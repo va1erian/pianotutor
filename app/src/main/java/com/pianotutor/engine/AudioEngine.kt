@@ -25,6 +25,13 @@ class AudioEngine : NoteSynth, ClickPlayer {
     @Volatile private var mixer: MixerThread? = null
     private var failedAtMs = 0L
 
+    /** Master mute: new notes and clicks are dropped and sounding notes are cut. Note-offs still pass. */
+    @Volatile var muted: Boolean = false
+        set(value) {
+            field = value
+            if (value) { queue.clear(); submit(Cmd(ALL_OFF)) }
+        }
+
     override fun noteOn(midi: Int, velocity: Int) = submit(Cmd(NOTE_ON, midi, velocity))
     override fun noteOff(midi: Int) = submit(Cmd(NOTE_OFF, midi))
     override fun allNotesOff() = submit(Cmd(ALL_OFF))
@@ -42,6 +49,7 @@ class AudioEngine : NoteSynth, ClickPlayer {
     }
 
     private fun submit(cmd: Cmd) {
+        if (muted && (cmd.type == NOTE_ON || cmd.type == CLICK)) return
         queue.add(cmd)
         val t = mixer ?: startMixer() ?: return
         t.wake()
