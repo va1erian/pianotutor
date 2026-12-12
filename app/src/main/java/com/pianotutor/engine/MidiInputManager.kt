@@ -47,7 +47,7 @@ class MidiInputManager(context: Context) {
         val mm = midiManager ?: return
         if (started) return
         started = true
-        mm.registerDeviceCallback(deviceCallback, handler)
+        registerCallback(mm)
         for (info in currentDevices(mm)) tryOpen(info)
     }
 
@@ -58,6 +58,16 @@ class MidiInputManager(context: Context) {
         runCatching { mm.unregisterDeviceCallback(deviceCallback) }
         opening.clear()
         for (id in open.keys.toList()) closeDevice(id)
+    }
+
+    /** API 33+ uses the transport/executor overload; the Handler overload was deprecated there. */
+    private fun registerCallback(mm: MidiManager) {
+        if (Build.VERSION.SDK_INT >= 33) {
+            mm.registerDeviceCallback(MidiManager.TRANSPORT_MIDI_BYTE_STREAM, { r -> handler.post(r) }, deviceCallback)
+        } else {
+            @Suppress("DEPRECATION")
+            mm.registerDeviceCallback(deviceCallback, handler)
+        }
     }
 
     @Suppress("DEPRECATION")
