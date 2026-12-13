@@ -37,7 +37,7 @@ Lessons unlock sequentially; stars saved locally.
 - Daily practice **streak**, progress per stage, mistakes heat-map per lesson.
 
 ## Architecture
-Single module `app`, package `com.pianotutor`:
+Originally a single module `app`; now split into `core`, `ui`, `app` and `desktop` (see README). Package `com.pianotutor`:
 `music/` (pure Kotlin model) · `content/` (stages) · `engine/` (MIDI, synth, clock, session state machines; unit-tested) · `ui/` (Compose components + screens) · `data/` (progress, settings in SharedPreferences).
 
 ## Build process
