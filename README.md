@@ -1,6 +1,6 @@
 # Piano Tutor
 
-A native Android piano learning app (Kotlin, Jetpack Compose Material3), inspired by Skoove, for 8-12 inch Android tablets (for example Lenovo Legion Tab Gen 5 and OnePlus Pad 2). It is landscape-locked and not designed for phones. It teaches hand placement, note recognition and playback.
+A piano learning app (Kotlin, Compose Material3), inspired by Skoove, for 8-12 inch Android tablets (for example Lenovo Legion Tab Gen 5 and OnePlus Pad 2) and for Windows. On Android it is landscape-locked and not designed for phones. It teaches hand placement, note recognition and playback.
 
 ## Features
 - Optional views, each toggled in Settings: piano roll (falling notes), hand placement (coloured keys and finger numbers 1-5), score (staff), status panel.
@@ -13,9 +13,22 @@ A native Android piano learning app (Kotlin, Jetpack Compose Material3), inspire
 ## Build and run
 Requirements: JDK 17+ and the Android SDK (set `sdk.dir` in `local.properties`).
 
-    ./gradlew :app:testDebugUnitTest :app:assembleDebug
+    ./gradlew :core:test :app:assembleDebug
 
 The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it with `adb install -r app/build/outputs/apk/debug/app-debug.apk`.
+
+## Windows app
+Requirements: JDK 17 or newer. Built with Compose Multiplatform for desktop; the installer bundles its own Java runtime.
+
+    ./gradlew :desktop:run                        # run from source
+    ./gradlew :desktop:createReleaseDistributable # shrunk app folder in desktop/build/compose/binaries/main-release/app
+    ./gradlew :desktop:packageReleaseSetupExe     # single-file installer (needs Inno Setup), about 34 MB
+    ./gradlew :desktop:packageReleaseMsi          # MSI alternative, larger
+
+- Input: a USB MIDI keyboard (the device list is re-read every 1.5 s to follow plugging and unplugging), the mouse on the on-screen keys, or the computer keyboard: `A S D F G H J K L ;` are the white keys from C, `W E T Y U O P` the black keys, `Z` and `X` shift the octave.
+- `F11` toggles fullscreen. Sound stops and held keys are released when the window loses focus.
+- Progress, settings and imported songs are stored in `%APPDATA%\PianoTutor`.
+- Size: the release build is shrunk with ProGuard and packed with LZMA. `-PcompressRuntime` additionally compresses the bundled Java runtime, which makes the installed folder about 30 MB smaller but the installer larger.
 
 ## Connecting a USB MIDI keyboard
 1. Use a class-compliant USB MIDI keyboard and a USB-C OTG adapter or cable.
@@ -28,14 +41,14 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. Install it wi
 - Lessons unlock in sequence; progress and stars are stored locally.
 
 ## Project structure
-App package `com.pianotutor` in `app/src/main/java`:
+Package `com.pianotutor`, in four Gradle modules: `core` (plain Kotlin/JVM logic and all unit tests), `ui` (Compose Multiplatform screens shared by both apps), `app` (Android shell: activity, AudioTrack, `android.media.midi`, SharedPreferences) and `desktop` (Windows shell: window, Java Sound audio and MIDI, files under `%APPDATA%\PianoTutor`, packaging).
 - `music/` pure model (notes, lessons, `Notes` naming)
 - `content/` curriculum and orientation steps
 - `engine/` practice sessions, scoring, note drill, audio synth, MIDI input
-- `data/` progress and settings stores (SharedPreferences)
+- `data/` progress and settings stores (over a small key-value interface)
 - `ui/components/` keyboard, piano roll, score, status, theme
 - `ui/screens/` home, lesson, drill, orientation, settings
-- unit tests in `app/src/test/java`
+- unit tests in `core/src/test/kotlin`
 
 See `PLAN.md` for the design plan.
 

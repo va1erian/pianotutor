@@ -6,4 +6,4 @@ dependencyResolutionManagement {
     repositories { google(); mavenCentral() }
 }
 rootProject.name = "pianotutor"
-include(":app")
+include(":core", ":ui", ":app", ":desktop")
